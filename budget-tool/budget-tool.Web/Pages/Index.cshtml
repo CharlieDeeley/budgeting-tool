@@ -1,10 +1,44 @@
 ﻿@page
-@model IndexModel
+@model budget_tool.Web.Pages.IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Know what’s left this month";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="landing">
+    <section class="hero">
+        <div>
+            <h1>Know what’s left to pay this month</h1>
+            <p class="lead">Keep rent, bills and car costs in one place, and see at a glance what’s paid and what’s still to come.</p>
+            <div class="actions">
+                <a class="btn-main" asp-area="Identity" asp-page="/Account/Register">Create account</a>
+                <a class="btn-alt" asp-area="Identity" asp-page="/Account/Login">Log in</a>
+            </div>
+        </div>
+
+        <figure class="month">
+            <figcaption>An example month</figcaption>
+            <ul>
+                <li class="paid"><span>Rent</span><span>Paid</span><strong>£850.00</strong></li>
+                <li class="paid"><span>Council tax</span><span>Paid</span><strong>£142.00</strong></li>
+                <li><span>Energy</span><span>Due 15th</span><strong>£96.00</strong></li>
+                <li><span>Car insurance</span><span>Due 22nd</span><strong>£48.00</strong></li>
+            </ul>
+            <p class="total"><span>Still to pay</span><strong>£144.00</strong></p>
+        </figure>
+    </section>
+
+    <section class="features">
+        <div>
+            <h2>Set up a cost once</h2>
+            <p>Add monthly, quarterly or yearly payments and they appear in the months they’re due.</p>
+        </div>
+        <div>
+            <h2>Tick off what you pay</h2>
+            <p>Record the actual amount when a bill differs from what you expected.</p>
+        </div>
+        <div>
+            <h2>Keep your history</h2>
+            <p>A price change applies going forward, so past months stay as they were.</p>
+        </div>
+    </section>
 </div>

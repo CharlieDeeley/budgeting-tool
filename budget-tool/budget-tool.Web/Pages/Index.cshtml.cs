@@ -5,7 +5,7 @@ namespace budget_tool.Web.Pages;
 
 public class IndexModel : PageModel
 {
-    public void OnGet()
-    {
-    }
+    // Signed-in users skip the landing page.
+    public IActionResult OnGet() =>
+        User.Identity?.IsAuthenticated == true ? RedirectToPage("/Dashboard") : Page();
 }
