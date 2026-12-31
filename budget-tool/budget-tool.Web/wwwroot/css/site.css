@@ -1,46 +1,100 @@
 html {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+    color: var(--bs-secondary-color);
+    text-align: end;
 }
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    text-align: start;
 }
 
 /* Navigation */
-.nav-user { color: var(--muted, #4d6073); }
+.nav-user {
+    color: var(--muted, #4d6073);
+}
 
 /* Sign-in and register screens */
 .auth-panel {
-  max-width: 26rem;
-  margin: 2rem auto;
-  padding: 2rem;
-  background: var(--paper, #eef4f9);
-  border-top: 6px solid var(--ink, #14293d);
+    max-width: 26rem;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--paper, #eef4f9);
+    border-top: 6px solid var(--ink, #14293d);
 }
-.auth-panel h1 { font-weight: 800; letter-spacing: -0.03em; }
-.auth-intro { color: var(--muted, #4d6073); margin-bottom: 1.5rem; }
-.auth-footer { margin: 1.5rem 0 0; text-align: center; }
+
+.auth-panel h1 {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.auth-intro {
+    color: var(--muted, #4d6073);
+    margin-bottom: 1.5rem;
+}
+
+.auth-footer {
+    margin: 1.5rem 0 0;
+    text-align: center;
+}
+
+.panel {
+    background: var(--paper, #eef4f9);
+    border-top: 6px solid var(--ink, #14293d);
+    padding: 1.5rem;
+}
+
+.panel h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+}
+
+.panel .table {
+    --bs-table-bg: transparent;
+    font-variant-numeric: tabular-nums;
+}
+
+.pie {
+    width: min(100%, 17rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    margin: 0 auto;
+}
+
+.swatch {
+    display: inline-block;
+    width: .8rem;
+    height: .8rem;
+    margin-right: .6rem;
+    border-radius: 2px;
+}
+
+.placeholder-panel {
+    margin-top: 1.5rem;
+    padding: 3rem 1rem;
+    border: 2px dashed var(--line, #c9d6e2);
+    text-align: center;
+    color: var(--muted, #4d6073);
+}

@@ -1,8 +1,44 @@
 @page
+@using System.Globalization
+@using System.Security.Claims
 @model budget_tool.Web.Pages.DashboardModel
 @{
     ViewData["Title"] = "Dashboard";
+    var gb = CultureInfo.GetCultureInfo("en-GB");
 }
 
-<h1>Dashboard</h1>
-<p>Your monthly summary will appear here.</p>
+<h1 class="mb-4">Hello, @(User.FindFirstValue(ClaimTypes.GivenName) ?? "there")</h1>
+
+<section class="panel">
+    <h2>Monthly spending <span class="badge text-bg-secondary">Sample data</span></h2>
+
+    <div class="row align-items-center g-4">
+        <div class="col-md-5">
+            <div class="pie" style="background: conic-gradient(@Model.PieGradient)" aria-hidden="true"></div>
+        </div>
+        <div class="col-md-7">
+            <table class="table align-middle mb-0">
+                <thead>
+                <tr><th scope="col">Category</th><th scope="col" class="text-end">Cost</th><th scope="col" class="text-end">Share</th></tr>
+                </thead>
+                <tbody>
+                @foreach (var slice in Model.Spending)
+                {
+                    <tr>
+                        <th scope="row"><span class="swatch" style="background: @slice.Colour"></span>@slice.Name</th>
+                        <td class="text-end">@slice.Amount.ToString("C", gb)</td>
+                        <td class="text-end">@((Model.Total > 0 ? slice.Amount / Model.Total : 0).ToString("P0", gb))</td>
+                    </tr>
+                }
+                </tbody>
+                <tfoot>
+                <tr><th scope="row">Total</th><td class="text-end fw-bold">@Model.Total.ToString("C", gb)</td><td></td></tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="placeholder-panel">
+    <p>More coming soon.</p>
+</section>
