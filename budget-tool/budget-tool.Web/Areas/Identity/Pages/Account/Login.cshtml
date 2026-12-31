@@ -1,0 +1,40 @@
+@page
+@using budget_tool.Web.Areas.Identity.Pages.Account
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model LoginModel
+@{
+    ViewData["Title"] = "Log in";
+    Layout = "/Pages/Shared/_Layout.cshtml";
+}
+
+<div class="auth-panel">
+    <h1>Log in</h1>
+    <p class="auth-intro">See what’s paid and what’s still to come.</p>
+
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+        <div class="mb-3">
+            <label asp-for="Input.Email" class="form-label">Email</label>
+            <input asp-for="Input.Email" class="form-control form-control-lg" autocomplete="username" />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.Password" class="form-label">Password</label>
+            <input asp-for="Input.Password" class="form-control form-control-lg" autocomplete="current-password" />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+        <div class="form-check mb-4">
+            <input asp-for="Input.RememberMe" class="form-check-input" />
+            <label asp-for="Input.RememberMe" class="form-check-label">Keep me logged in</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg w-100">Log in</button>
+    </form>
+
+    <p class="auth-footer">New here? <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Create account</a></p>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
